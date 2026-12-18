@@ -1,0 +1,11 @@
+services:
+  reservator:
+    build: .
+    image: luxmed-reservator:latest
+    container_name: luxmed-reservator
+    env_file: .env
+    environment:
+      DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data     # saved LuxMed cookies (trusted device) - keep private
+    restart: unless-stopped

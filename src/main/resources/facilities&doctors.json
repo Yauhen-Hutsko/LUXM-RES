@@ -1,0 +1,278 @@
+{
+  "facilities": [
+    {
+      "id": 3,
+      "name": "al. Jana Pawła II 190",
+      "longitude": 20.025289,
+      "latitude": 50.070475
+    },
+    {
+      "id": 354,
+      "name": "al. Pokoju 18C",
+      "longitude": 19.974521,
+      "latitude": 50.062130
+    },
+    {
+      "id": 166,
+      "name": "ul. Opolska 110",
+      "longitude": 19.952966,
+      "latitude": 50.087889
+    },
+    {
+      "id": 191,
+      "name": "ul. Puszkarska 7H",
+      "longitude": 19.951982,
+      "latitude": 50.026122
+    },
+    {
+      "id": 272,
+      "name": "ul. Tischnera 8",
+      "longitude": 19.938602,
+      "latitude": 50.028489
+    }
+  ],
+  "doctors": [
+    {
+      "id": 54760,
+      "academicTitle": "mgr",
+      "firstName": "DAMIAN",
+      "lastName": "CUKIERDA",
+      "facilityGroupIds": [
+        272,
+        191
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 41038,
+      "academicTitle": "mgr",
+      "firstName": "ANDRZEJ",
+      "lastName": "CZAJKA",
+      "facilityGroupIds": [
+        191
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 45144,
+      "academicTitle": "mgr",
+      "firstName": "BEATA",
+      "lastName": "CZAJKA",
+      "facilityGroupIds": [
+        191
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 83508,
+      "academicTitle": "mgr",
+      "firstName": "DOROTA",
+      "lastName": "DROŻDŻ",
+      "facilityGroupIds": [
+        191
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 59706,
+      "academicTitle": "mgr",
+      "firstName": "TOLA",
+      "lastName": "DUCZYMIŃSKA",
+      "facilityGroupIds": [
+        354
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 53401,
+      "academicTitle": "mgr",
+      "firstName": "PAULINA",
+      "lastName": "GĄDEK",
+      "facilityGroupIds": [
+        166
+      ],
+      "isEnglishSpeaker": true
+    },
+    {
+      "id": 82923,
+      "academicTitle": "mgr",
+      "firstName": "MAGDALENA",
+      "lastName": "GORYCZKA",
+      "facilityGroupIds": [
+        354
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 62844,
+      "academicTitle": "mgr",
+      "firstName": "MICHAŁ",
+      "lastName": "JĘDRZEJCZYK",
+      "facilityGroupIds": [
+        166
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 43052,
+      "academicTitle": "mgr",
+      "firstName": "MAŁGORZATA",
+      "lastName": "JURNY",
+      "facilityGroupIds": [
+        166
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 62402,
+      "academicTitle": "mgr",
+      "firstName": "DANIEL",
+      "lastName": "KARBOWIAK",
+      "facilityGroupIds": [
+        354
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 32181,
+      "academicTitle": "mgr",
+      "firstName": "KAMIL",
+      "lastName": "KLOCEK",
+      "facilityGroupIds": [
+        191
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 53400,
+      "academicTitle": "mgr",
+      "firstName": "MARIA",
+      "lastName": "KONTUREK",
+      "facilityGroupIds": [
+        354
+      ],
+      "isEnglishSpeaker": true
+    },
+    {
+      "id": 43761,
+      "academicTitle": "mgr",
+      "firstName": "KAROLINA",
+      "lastName": "KORZENIOWSKA-ŁAGÓDKA",
+      "facilityGroupIds": [
+        354,
+        166
+      ],
+      "isEnglishSpeaker": true
+    },
+    {
+      "id": 32213,
+      "academicTitle": "mgr",
+      "firstName": "KRZYSZTOF",
+      "lastName": "MACHAJ",
+      "facilityGroupIds": [
+        354
+      ],
+      "isEnglishSpeaker": true
+    },
+    {
+      "id": 75943,
+      "academicTitle": "mgr",
+      "firstName": "ADRIAN",
+      "lastName": "MARSZAŁ",
+      "facilityGroupIds": [
+        354
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 61098,
+      "academicTitle": "mgr",
+      "firstName": "KONRAD",
+      "lastName": "PLUTECKI",
+      "facilityGroupIds": [
+        166
+      ],
+      "isEnglishSpeaker": true
+    },
+    {
+      "id": 42718,
+      "academicTitle": "mgr",
+      "firstName": "PATRYK",
+      "lastName": "RADLIŃSKI",
+      "facilityGroupIds": [
+        354
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 63964,
+      "academicTitle": "mgr",
+      "firstName": "JOANNA",
+      "lastName": "RATAJCZYK",
+      "facilityGroupIds": [
+        191
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 47622,
+      "academicTitle": "mgr",
+      "firstName": "ILONA",
+      "lastName": "RYDZ-KOCHAŃSKA",
+      "facilityGroupIds": [
+        166
+      ],
+      "isEnglishSpeaker": true
+    },
+    {
+      "id": 66804,
+      "academicTitle": "mgr",
+      "firstName": "EDYTA",
+      "lastName": "TABAK",
+      "facilityGroupIds": [
+        191
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 43773,
+      "academicTitle": "mgr",
+      "firstName": "KONRAD",
+      "lastName": "URLIK",
+      "facilityGroupIds": [
+        166
+      ],
+      "isEnglishSpeaker": true
+    },
+    {
+      "id": 91079,
+      "academicTitle": "mgr",
+      "firstName": "MAGDALENA",
+      "lastName": "WAGNER",
+      "facilityGroupIds": [
+        191
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 61451,
+      "academicTitle": "mgr",
+      "firstName": "DOROTA",
+      "lastName": "WDÓWKA",
+      "facilityGroupIds": [
+        166
+      ],
+      "isEnglishSpeaker": false
+    },
+    {
+      "id": 47623,
+      "academicTitle": "mgr",
+      "firstName": "KONRAD",
+      "lastName": "WĘGLIŃSKI",
+      "facilityGroupIds": [
+        354
+      ],
+      "isEnglishSpeaker": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: luxmed-reservator
+  main:
+    web-application-type: none
+  config:
+    # .env is loaded when running from the IDE / mvnw; in Docker the variables come from env_file
+    import: optional:file:.env[.properties]
+
+app:
+  mode: ${APP_MODE:watch}            # watch | login | dictionary
+
+luxmed:
+  login: ${LUXMED_LOGIN:}
+  password: ${LUXMED_PASSWORD:}
+  data-dir: ${DATA_DIR:data}
+
+telegram:
+  bot-token: ${TELEGRAM_BOT_TOKEN:}
+  chat-id: ${TELEGRAM_CHAT_ID:}
+
+watch:
+  city-id: ${WATCH_CITY_ID:}
+  service-variant-id: ${WATCH_SERVICE_VARIANT_ID:}
+  facility-ids: ${WATCH_FACILITY_IDS:}
+  doctor-ids: ${WATCH_DOCTOR_IDS:}
+  date-from: ${WATCH_DATE_FROM:}
+  date-to: ${WATCH_DATE_TO:}
+  days-ahead: ${WATCH_DAYS_AHEAD:30}
+  time-of-day: ${WATCH_TIME_OF_DAY:ANY}
+  poll-interval: ${WATCH_POLL_INTERVAL:4m}
+  poll-jitter: ${WATCH_POLL_JITTER:90s}
+
+autobook:
+  enabled: ${AUTOBOOK_ENABLED:true}
+  max-price: ${AUTOBOOK_MAX_PRICE:0}
+
+logging:
+  level:
+    com.hutsko: INFO
