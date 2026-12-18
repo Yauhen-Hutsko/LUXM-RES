@@ -19,7 +19,8 @@ public final class LockTermRequest {
     private LockTermRequest() {
     }
 
-    public static ObjectNode build(ObjectMapper mapper, Slot slot, long serviceVariantId, String serviceVariantName) {
+    public static ObjectNode build(ObjectMapper mapper, Slot slot, long serviceVariantId, String serviceVariantName,
+                                   boolean poz) {
         JsonNode term = mapper.readTree(slot.rawTerm());
         JsonNode doctor = term.path("doctor");
         LocalDateTime from = TermsParser.parseDateTime(term.path("dateTimeFrom").asString());
@@ -54,7 +55,7 @@ public final class LockTermRequest {
         if (slot.correlationId() != null) body.put("correlationId", slot.correlationId()); else body.putNull("correlationId");
         body.putNull("executedTriageId");
         body.put("isTelemedicine", term.path("isTelemedicine").asBoolean(false));
-        body.put("isPoz", false);
+        body.put("isPoz", poz);
         body.put("isRehabilitation", false);
         body.put("isOnWhiteList", false);
         body.putNull("rehabilitationTermContext");

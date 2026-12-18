@@ -40,6 +40,26 @@ Do this once per laptop. Every command runs in Terminal inside the project folde
    and stops. With `false` it only sends alerts.
 6. **Stop it:** `docker compose down`. After changing `.env`, run step 5 again.
 
+## Controlling it from Telegram
+
+Open your bot's chat and send **/start**. The bot walks you through five steps with buttons:
+what kind of visit (browse categories or just type a word like `dermatolog`), clinics, doctors,
+time of day and how far ahead, then **Start watching**. Only your own chat (`TELEGRAM_CHAT_ID`) is answered.
+
+Useful commands later (also in the Telegram "/" menu):
+
+| Command | What it does |
+|---|---|
+| `/status` | what it's watching, last check, pause/start buttons |
+| `/setup` | run the guided setup again |
+| `/service`, `/clinics`, `/doctors`, `/time`, `/dates` | change one thing (`/dates 20.12 10.01` for exact dates) |
+| `/autobook`, `/maxprice 0` | switch between booking and alerts only; price limit |
+| `/go`, `/stop` | start, pause |
+
+After a successful booking the bot pauses; send `/go` to hunt for another visit.
+Settings changed in Telegram are saved to `data/watch.json` and win over the `WATCH_*` values in `.env`
+(delete that file to go back to `.env`).
+
 ## Running from the IDE
 
 Needs JDK 25. Put `.env` in the project root (it is picked up automatically) and run
@@ -53,7 +73,8 @@ Needs JDK 25. Put `.env` in the project root (it is picked up automatically) and
 | JSON → `Slot` | `luxmed.TermsParser` |
 | Time of day / date / doctor / clinic filters | `watch.SlotFilter` |
 | Polling with random jitter, de-duplication, stop on repeated login failures | `watch.SlotWatcher` |
-| Telegram Bot API | `notify.TelegramNotifier` |
+| Telegram: alerts, commands, buttons (long polling, no public URL needed) | `telegram.TelegramApi`, `telegram.BotCommands`, `telegram.TelegramBot` |
+| Live settings, saved to `data/watch.json` | `config.WatchState`, `config.WatchSettings` |
 | Trusted-device cookies kept across restarts | `luxmed.PersistentCookieStore` |
 | Booking: hold → price check → confirm, release on any problem | `watch.Booker`, `luxmed.LockTermRequest`, `luxmed.ConfirmRequest` |
 

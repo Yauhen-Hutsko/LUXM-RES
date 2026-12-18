@@ -11,7 +11,7 @@ public final class ConfirmRequest {
     }
 
     public static ObjectNode build(ObjectMapper mapper, Slot slot, long serviceVariantId, LockResult lock) {
-        ObjectNode locked = LockTermRequest.build(mapper, slot, serviceVariantId, "");
+        ObjectNode locked = LockTermRequest.build(mapper, slot, serviceVariantId, "", false);
         ObjectNode body = mapper.createObjectNode();
         body.put("serviceVariantId", serviceVariantId);
         body.putNull("executedTriageId");

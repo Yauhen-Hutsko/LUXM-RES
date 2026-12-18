@@ -1,11 +1,12 @@
 package com.hutsko.luxmedreservator.watch;
 
 import com.hutsko.luxmedreservator.config.TimeOfDay;
-import com.hutsko.luxmedreservator.config.WatchProperties;
+import com.hutsko.luxmedreservator.config.WatchSettings;
+
+import java.math.BigDecimal;
 import com.hutsko.luxmedreservator.luxmed.Slot;
 import org.junit.jupiter.api.Test;
 
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -20,8 +21,8 @@ class SlotFilterTest {
         return new Slot(LocalDateTime.parse(when), doctor, "Dr " + doctor, clinic, null, "Clinic " + clinic, 1, "{}");
     }
 
-    private static WatchProperties watch(TimeOfDay tod, List<Long> clinics, List<Long> doctors, LocalDate to) {
-        return new WatchProperties(1L, 2L, clinics, doctors, null, to, 30, tod, Duration.ofMinutes(4), Duration.ZERO);
+    private static WatchSettings watch(TimeOfDay tod, List<Long> clinics, List<Long> doctors, LocalDate to) {
+        return new WatchSettings(1L, 2L, null, false, clinics, doctors, null, to, 30, tod, true, BigDecimal.ZERO, true);
     }
 
     private final List<Slot> slots = List.of(

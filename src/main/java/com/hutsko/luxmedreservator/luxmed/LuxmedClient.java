@@ -96,7 +96,7 @@ public class LuxmedClient {
      * Logs in. When LuxMed asks for a one-time code and {@code codeSupplier} is given, requests the code
      * (sent by e-mail) and confirms this machine as a trusted device.
      */
-    public void login(Supplier<String> codeSupplier) {
+    public synchronized void login(Supplier<String> codeSupplier) {
         log.info("Logging in to LuxMed as {}", props.login());
         JsonNode body = call(() -> http.post()
                 .uri("/Account/LogIn")
@@ -179,9 +179,9 @@ public class LuxmedClient {
     }
 
     /** Holds a slot for a short time. Nothing is booked until the reservation is confirmed. */
-    public LockResult lockTerm(Slot slot, long serviceVariantId, String serviceVariantName) {
+    public LockResult lockTerm(Slot slot, long serviceVariantId, String serviceVariantName, boolean poz) {
         ensureLoggedIn();
-        var body = LockTermRequest.build(mapper, slot, serviceVariantId, serviceVariantName);
+        var body = LockTermRequest.build(mapper, slot, serviceVariantId, serviceVariantName, poz);
         String raw = post("/NewPortal/Reservation/LockTerm", body);
         return parseLockResult(mapper.readTree(raw));
     }
@@ -237,35 +237,55 @@ public class LuxmedClient {
     }
 
     public String services() {
-        ensureLoggedIn();
-        return get(uri -> uri.path("/NewPortal/Dictionary/serviceVariantsGroups").build());
+        return cached("services", () -> {
+            ensureLoggedIn();
+            return get(uri -> uri.path("/NewPortal/Dictionary/serviceVariantsGroups").build());
+        });
     }
 
     public String facilitiesAndDoctors(long cityId, long serviceVariantId) {
-        ensureLoggedIn();
-        return get(uri -> uri.path("/NewPortal/Dictionary/facilitiesAndDoctors")
-                .queryParam("cityId", cityId)
-                .queryParam("serviceVariantId", serviceVariantId)
-                .build());
+        return cached("fd:" + cityId + ":" + serviceVariantId, () -> {
+            ensureLoggedIn();
+            return get(uri -> uri.path("/NewPortal/Dictionary/facilitiesAndDoctors")
+                    .queryParam("cityId", cityId)
+                    .queryParam("serviceVariantId", serviceVariantId)
+                    .build());
+        });
     }
 
-    /** Looks up a service name by id anywhere in the services dictionary (needed for LockTerm). */
-    public String serviceName(long serviceVariantId) {
-        return findName(mapper.readTree(services()), serviceVariantId);
+    /** Dictionaries rarely change; caching them keeps bot menus fast and the request count low. */
+    private record CacheEntry(String value, java.time.Instant expires) {}
+
+    private final Map<String, CacheEntry> cache = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Duration CACHE_TTL = Duration.ofHours(6);
+
+    private String cached(String key, Supplier<String> loader) {
+        CacheEntry e = cache.get(key);
+        if (e != null && e.expires().isAfter(java.time.Instant.now())) return e.value();
+        String value = loader.get();
+        cache.put(key, new CacheEntry(value, java.time.Instant.now().plus(CACHE_TTL)));
+        return value;
     }
 
-    static String findName(JsonNode node, long id) {
-        if (node.isObject() && node.path("id").asLong(-1) == id && node.has("name")) {
-            return node.path("name").asString();
-        }
-        for (JsonNode child : node) {
-            String found = findName(child, id);
-            if (found != null) return found;
-        }
-        return null;
+    public Dictionary.Node serviceTree() {
+        return Dictionary.tree(mapper.readTree(services()));
     }
 
-    private void ensureLoggedIn() {
+    /** All bookable services (leaves of the service tree). */
+    public List<Dictionary.Service> serviceList() {
+        return Dictionary.services(mapper.readTree(services()));
+    }
+
+    public Dictionary.FacilitiesAndDoctors facilitiesAndDoctorsList(long cityId, long serviceVariantId) {
+        return Dictionary.facilitiesAndDoctors(mapper.readTree(facilitiesAndDoctors(cityId, serviceVariantId)));
+    }
+
+    /** Looks up a service by id (its name and POZ flag are needed for LockTerm). */
+    public java.util.Optional<Dictionary.Service> service(long serviceVariantId) {
+        return serviceList().stream().filter(s -> s.id() == serviceVariantId).findFirst();
+    }
+
+    private synchronized void ensureLoggedIn() {
         if (!loggedIn) {
             login();
         }

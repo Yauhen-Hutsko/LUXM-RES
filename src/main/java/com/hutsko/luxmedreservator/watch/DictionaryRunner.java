@@ -1,6 +1,6 @@
 package com.hutsko.luxmedreservator.watch;
 
-import com.hutsko.luxmedreservator.config.WatchProperties;
+import com.hutsko.luxmedreservator.config.WatchState;
 import com.hutsko.luxmedreservator.luxmed.LuxmedClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,17 +20,18 @@ public class DictionaryRunner implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(DictionaryRunner.class);
 
     private final LuxmedClient luxmed;
-    private final WatchProperties watch;
+    private final WatchState state;
 
-    public DictionaryRunner(LuxmedClient luxmed, WatchProperties watch) {
+    public DictionaryRunner(LuxmedClient luxmed, WatchState state) {
         this.luxmed = luxmed;
-        this.watch = watch;
+        this.state = state;
     }
 
     @Override
     public void run(ApplicationArguments args) {
         log.info("CITIES:\n{}", luxmed.cities());
         log.info("SERVICES:\n{}", luxmed.services());
+        var watch = state.get();
         if (watch.configured()) {
             log.info("CLINICS AND DOCTORS:\n{}", luxmed.facilitiesAndDoctors(watch.cityId(), watch.serviceVariantId()));
         } else {

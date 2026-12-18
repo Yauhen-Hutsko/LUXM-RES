@@ -1,6 +1,6 @@
 package com.hutsko.luxmedreservator.watch;
 
-import com.hutsko.luxmedreservator.config.WatchProperties;
+import com.hutsko.luxmedreservator.config.WatchSettings;
 import com.hutsko.luxmedreservator.luxmed.Slot;
 
 import java.time.LocalDate;
@@ -14,7 +14,7 @@ public final class SlotFilter {
     private SlotFilter() {
     }
 
-    public static List<Slot> apply(List<Slot> slots, WatchProperties w, LocalDateTime now) {
+    public static List<Slot> apply(List<Slot> slots, WatchSettings w, LocalDateTime now) {
         LocalDate today = now.toLocalDate();
         LocalDate from = w.effectiveDateFrom(today);
         LocalDate to = w.effectiveDateTo(today);

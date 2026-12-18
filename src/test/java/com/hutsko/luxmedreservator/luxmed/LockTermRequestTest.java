@@ -25,7 +25,7 @@ class LockTermRequestTest {
     @Test
     void buildsBodyLikeTheWebUi() {
         Slot slot = new TermsParser(mapper).parse(SEARCH).getFirst();
-        ObjectNode body = LockTermRequest.build(mapper, slot, 9158, "Konsultacja");
+        ObjectNode body = LockTermRequest.build(mapper, slot, 9158, "Konsultacja", true);
 
         assertThat(slot.correlationId()).isEqualTo("corr-1");
         assertThat(body.path("date").asString()).isEqualTo("2026-12-18T12:00:00.000Z"); // 13:00 Warsaw (CET)
@@ -37,6 +37,7 @@ class LockTermRequestTest {
         assertThat(body.path("doctor").path("id").asLong()).isEqualTo(59898);
         assertThat(body.path("correlationId").asString()).isEqualTo("corr-1");
         assertThat(body.path("serviceVariantName").asString()).isEqualTo("Konsultacja");
+        assertThat(body.path("isPoz").asBoolean()).isTrue();
     }
 
     @Test
@@ -78,14 +79,5 @@ class LockTermRequestTest {
         assertThat(body.path("scheduleId").asLong()).isEqualTo(19037998);
         assertThat(body.path("valuation").path("productInContractId").asLong()).isEqualTo(167325);
         assertThat(body.path("referralRequired").asBoolean()).isFalse();
-    }
-
-    @Test
-    void findsServiceNameAnywhereInDictionary() {
-        String dict = """
-                [{"id":1,"name":"Group","children":[{"id":9158,"name":"Konsultacja internisty"}]}]
-                """;
-        assertThat(LuxmedClient.findName(mapper.readTree(dict), 9158)).isEqualTo("Konsultacja internisty");
-        assertThat(LuxmedClient.findName(mapper.readTree(dict), 42)).isNull();
     }
 }

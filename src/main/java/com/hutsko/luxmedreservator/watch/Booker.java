@@ -1,7 +1,7 @@
 package com.hutsko.luxmedreservator.watch;
 
-import com.hutsko.luxmedreservator.config.AutobookProperties;
-import com.hutsko.luxmedreservator.config.WatchProperties;
+import com.hutsko.luxmedreservator.config.WatchSettings;
+import com.hutsko.luxmedreservator.luxmed.Dictionary;
 import com.hutsko.luxmedreservator.luxmed.LockResult;
 import com.hutsko.luxmedreservator.luxmed.LuxmedClient;
 import com.hutsko.luxmedreservator.luxmed.Slot;
@@ -24,32 +24,31 @@ public class Booker {
     }
 
     private final LuxmedClient luxmed;
-    private final AutobookProperties autobook;
-    private final WatchProperties watch;
-    private String serviceName;
 
-    public Booker(LuxmedClient luxmed, AutobookProperties autobook, WatchProperties watch) {
+    public Booker(LuxmedClient luxmed) {
         this.luxmed = luxmed;
-        this.autobook = autobook;
-        this.watch = watch;
     }
 
-    public Outcome book(Slot slot) {
-        long serviceId = watch.serviceVariantId();
-        if (serviceName == null) {
-            serviceName = java.util.Objects.requireNonNullElse(luxmed.serviceName(serviceId), "");
+    public Outcome book(Slot slot, WatchSettings settings) {
+        long serviceId = settings.serviceVariantId();
+        String name = settings.serviceName();
+        boolean poz = settings.servicePoz();
+        if (name == null) {
+            var svc = luxmed.service(serviceId);
+            name = svc.map(Dictionary.Service::name).orElse("");
+            poz = svc.map(Dictionary.Service::poz).orElse(false);
         }
-        LockResult lock = luxmed.lockTerm(slot, serviceId, serviceName);
+        LockResult lock = luxmed.lockTerm(slot, serviceId, name, poz);
         if (!lock.ok()) {
             release(lock);
             return new Outcome.Skipped(lock.conflictedVisit()
                     ? "clashes with a visit you already have"
                     : "LuxMed refused to hold it " + lock.errors());
         }
-        if (lock.price().compareTo(autobook.maxPrice()) > 0) {
+        if (lock.price().compareTo(settings.maxPrice()) > 0) {
             release(lock);
             return new Outcome.Skipped("costs " + lock.price().toPlainString() + " PLN (limit "
-                    + autobook.maxPrice().toPlainString() + " PLN)");
+                    + settings.maxPrice().toPlainString() + " PLN)");
         }
         try {
             return new Outcome.Booked(luxmed.confirm(slot, serviceId, lock));
